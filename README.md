@@ -1,17 +1,26 @@
-# auth_interface
+# Mon Répertoire (Flutter + SQLite)
 
-A new Flutter project.
+Application mobile de gestion de contacts :
+inscription / connexion, puis ajout, modification, suppression et recherche de contacts.
+Tout est stocké dans une base **SQLite** locale (pas de serveur) : chaque utilisateur voit seulement ses contacts.
 
-## Getting Started
+## Structure
 
-This project is a starting point for a Flutter application.
+- `lib/screens/` : écrans `login`, `signup`, `home` (répertoire)
+- `lib/services/database_helper.dart` : base SQLite (tables `users` et `contacts`)
+- `web/sqflite_sw.js` et `web/sqlite3.wasm` : fichiers nécessaires à SQLite sur Chrome
 
-A few resources to get you started if this is your first Flutter project:
+## Lancer
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```powershell
+flutter pub get
+flutter run -d chrome
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Sur Android (émulateur ou téléphone) : `flutter run` — SQLite est natif, aucun réglage.
+
+## Si les fichiers web sont perdus (SQLite sur Chrome)
+
+```powershell
+dart run sqflite_common_ffi_web:setup
+```
